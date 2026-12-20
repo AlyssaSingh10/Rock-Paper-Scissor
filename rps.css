@@ -1,0 +1,97 @@
+body{
+  background-color: pink;
+  margin: 0;
+  height: 100vh;
+  overflow-y: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#heading{
+  font-size: 50px;
+  font-family: "Yeseva One", serif;
+  position: absolute;
+  top: -10px;
+}
+
+#pscore{
+  font-size: 20px;
+  font-family: "Quicksand", serif;
+  position: absolute;
+  top: 6px;
+  left: 20px;
+}
+
+#bscore{
+  font-size: 20px;
+  font-family: "Quicksand", serif;
+  position: absolute;
+  top: 6px;
+  right: 30px;
+}
+
+.options{
+  background-color: pink;
+  border-radius: 20px;
+  box-shadow: black;
+}
+
+#rock{
+  position: absolute;
+  top: 150px;
+  left: 390px;
+}
+
+#paper{
+  position: absolute;
+  top: 150px;
+  left: 600px;
+}
+
+#scissors{
+  position: absolute;
+  top: 150px;
+  left: 800px;
+}
+
+#reset{
+  padding: 10px;
+  font-size: 20px;
+  background: none;
+  border: none;
+  font-family: "Quicksand", serif;
+  position: absolute;
+  top: 520px;
+}
+
+#reset:hover{
+  background-color: pink;
+  border-radius: 25px;
+  transform: scale(1.1);
+  transition: all 0.3s ease;
+}
+
+#main{
+  background-color: aliceblue;
+  border-radius: 25px;
+  height: 500px;
+  width: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#result{
+  font-family: "Quicksand", serif;
+}
+
+#bot{
+  font-family: "Quicksand", serif;
+}
+
+#rps{
+  background-color: pink;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="rps.css">
+    <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  </head>
+  <body>
+    <p id="heading">Rock Paper Scissors</p>
+    <p id="pscore">Your Score: 0</p>
+    <p id="bscore">Bot's Score: 0</p>
+    <div id="main">
+      <div id="rps">
+        <button class="options" id="rock" onclick="game('Rock')"><img src="stone.png" height="100px" width="100px" /></button>
+        <button class="options" id="paper" onclick="game('Paper')"><img src="paper.png" height="100px" width="100px"  /></button>
+        <button class="options" id="scissors" onclick="game('Scissors')"><img src="scissors.png" height="100px" width="100px"  /></button>
+      </div>
+      <p id="bot" >Computer picked: </p>
+      <p id="result" >Result:</p>
+      <button id="reset" onclick="resetScore()">Reset Score</button>
+    </div>
+    <script>
+      let playerScore = parseInt(localStorage.getItem("playerScore"));
+      if(Number.isNaN("playerScore")) playerScore = 0;
+
+      let botScore = parseInt(localStorage.getItem("botScore"));
+      if(Number.isNaN("botScore")) botScore = 0;
+
+      
+    function game(playerMove){
+      const randomNumber = Math.random();
+      let computerMove;
+      let result;
+      
+      if (randomNumber <= 1/3){
+        computerMove = "Rock"
+      }
+      else if (randomNumber <= 2/3){
+       computerMove = "Paper"
+      }
+      else{
+        computerMove = "Scissors"
+      }
+
+      document.getElementById('bot').innerText = `Computer picked: ${computerMove}`;
+
+      if (playerMove === computerMove){
+        document.getElementById('result').innerText = "Result: It's a tie!";
+      }
+      else if ( 
+        (playerMove === "Rock" && computerMove === "Scissors") ||
+        (playerMove === "Paper" && computerMove === "Rock") ||
+        (playerMove === "Scissors" && computerMove === "Paper")
+      ){
+        playerScore += 1;
+        document.getElementById('result').innerText = "Result: You Won!";
+        
+      }
+      else{
+        botScore += 1;
+        document.getElementById('result').innerText = "Result: You Lost!";
+      
+      }
+
+      document.getElementById('pscore').innerText = `Your Score: ${playerScore}`;
+      document.getElementById('bscore').innerText = `Bot's Score: ${botScore}`;
+
+      
+
+    }
+    
+      function resetScore(){
+        playerScore = 0;
+        botScore = 0;
+        document.getElementById('pscore').innerText = `Your Score: ${playerScore}`;
+        document.getElementById('bscore').innerText = `Bot's Score: ${botScore}`;
+      }
+
+      localStorage.setItem("playerScore", JSON.stringify("playerScore"));
+      localStorage.setItem("botScore", JSON.stringify("botScore"));
+    </script>
+
+  </body>
+</html>
